@@ -1,35 +1,27 @@
-# fevkindeyeni
+# Fevkinde Ajans
 
-This template should help get you started developing with Vue 3 in Vite.
-
-## Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+fevkinde.com.tr sitesinin kaynak kodu (Vue 3 + Vite).
 
 ```sh
 npm install
+npm run dev      # geliştirme
+npm run build    # dist/ klasörüne canlı sürüm
+npm run preview  # canlı sürümü bilgisayarda dene
+npm run format   # kod biçimlendirme
 ```
 
-### Compile and Hot-Reload for Development
+## Nereden ne değişir?
 
-```sh
-npm run dev
-```
+- Menü, hizmetler, videolar, sosyal medya linkleri, footer kelimeleri: `src/data/site.js`
+- Referans logoları: görsel `src/assets/logolar/marka-adi-logo.webp`, listesi `src/data/logos.js`
+- Telefonda dönen hesaplar: görsel `src/assets/telefon/`, listesi `src/components/PhoneShowcase.vue`
+- Renkler ve yazı tipleri: `src/styles/main.css`
 
-### Compile and Minify for Production
+## Yayına alma
 
-```sh
-npm run build
-```
+1. `npm run build`
+2. `dist/` klasörünün **içindekileri** sunucudaki site klasörüne yükleyin.
+3. Bir kez: `deploy/nginx-guvenlik.conf` içindeki satırları Plesk'e ekleyin.
 
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Dışarıdan bir servis (Google Analytics, harita vb.) eklenirse adresi `vite.config.js` içindeki `CSP`
+listesine de yazılmalı, yoksa tarayıcı engeller.

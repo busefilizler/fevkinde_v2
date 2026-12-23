@@ -1,11 +1,9 @@
-import './main.css'
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
-import 'swiper/css/effect-fade'
-import '@/assets/fonts/styles.css'
+import './styles/main.css'
 
-const app = createApp(App)
-app.mount('#app')
+const root = document.querySelector('#app')
+
+// Canlıda sayfa hazır HTML olarak gelir, geliştirmede boş gelir.
+const create = root.firstElementChild ? createSSRApp : createApp
+create(App).mount(root)

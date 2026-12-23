@@ -1,0 +1,142 @@
+@font-face {
+  font-family: 'Gilroy Black';
+  src: url('@/assets/fonts/Gilroy-Black.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy Light';
+  src: url('@/assets/fonts/Gilroy-Light.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b0b0b;
+  --teal: #2da4a4;
+  --green: #a8c239;
+  --yellow: #fdd10f;
+  --red: #eb4224;
+  --sand: #e4dcd4;
+  --black: 'Gilroy Black', system-ui, sans-serif;
+  --light: 'Gilroy Light', system-ui, sans-serif;
+  --gutter: clamp(20px, 6vw, 112px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.menu-open {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--light);
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.5;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #2380c5;
+  outline-offset: 3px;
+}
+
+.page {
+  position: relative;
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.heavy,
+h1,
+h2 {
+  font-family: var(--black);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+h2 {
+  position: relative;
+  width: fit-content;
+  font-size: clamp(34px, 7vw, 104px);
+  line-height: 1;
+  transform: skewY(-6deg);
+}
+h1 span,
+h2 span {
+  display: block;
+}
+.indent {
+  padding-left: 0.55em;
+}
+.grid-art {
+  position: absolute;
+  width: clamp(120px, 16vw, 280px);
+  opacity: 0.65;
+}
+
+/* Hizmet etiketleri */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 0.8vw, 14px);
+}
+.tags li {
+  padding: 0.3em 0.85em 0.34em;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  font-size: clamp(15px, 1.3vw, 21px);
+  line-height: 1.3;
+}
+
+@media (max-width: 700px) {
+  h2 {
+    font-size: clamp(28px, 9.2vw, 60px);
+  }
+  .tags {
+    gap: 7px 6px;
+  }
+  .tags li {
+    border-width: 1.5px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
